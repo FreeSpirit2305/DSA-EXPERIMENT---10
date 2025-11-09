@@ -1,0 +1,15 @@
+Enter number of cities: 4
+
+Enter Adjacency Matrix (4 x 4):
+0 1 1 0
+0 0 1 0
+1 0 0 1
+0 0 0 1
+
+Enter starting city: 0
+
+1. DFS Traversal
+2. BFS Traversal
+Enter your choice: 1
+
+Reachable cities: 0 1 2 3
