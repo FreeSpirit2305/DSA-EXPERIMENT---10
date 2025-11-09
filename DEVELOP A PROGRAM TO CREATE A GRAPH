@@ -1,0 +1,62 @@
+#include <stdio.h>
+#define MAX 20
+
+int graph[MAX][MAX], visited[MAX], n;
+
+// DFS Function
+void DFS(int start) {
+    printf("%d ", start);
+    visited[start] = 1;
+    for (int i = 0; i < n; i++) {
+        if (graph[start][i] == 1 && !visited[i])
+            DFS(i);
+    }
+}
+
+// BFS Function
+void BFS(int start) {
+    int queue[MAX], front = 0, rear = 0;
+    printf("%d ", start);
+    visited[start] = 1;
+    queue[rear++] = start;
+
+    while (front < rear) {
+        int node = queue[front++];
+        for (int i = 0; i < n; i++) {
+            if (graph[node][i] == 1 && !visited[i]) {
+                printf("%d ", i);
+                visited[i] = 1;
+                queue[rear++] = i;
+            }
+        }
+    }
+}
+
+int main() {
+    int i, j, start, choice;
+
+    printf("Enter number of cities: ");
+    scanf("%d", &n);
+
+    printf("\nEnter Adjacency Matrix (%d x %d):\n", n, n);
+    for (i = 0; i < n; i++)
+        for (j = 0; j < n; j++)
+            scanf("%d", &graph[i][j]);
+
+    printf("\nEnter starting city: ");
+    scanf("%d", &start);
+
+    printf("\n1. DFS Traversal\n2. BFS Traversal\nEnter your choice: ");
+    scanf("%d", &choice);
+
+    for (i = 0; i < n; i++)
+        visited[i] = 0;
+
+    printf("\nReachable cities: ");
+    if (choice == 1)
+        DFS(start);
+    else
+        BFS(start);
+
+    return 0;
+}
